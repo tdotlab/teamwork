@@ -54,6 +54,10 @@ The Sentinel needs no profile: this session does it, and stays free between card
 > Nobody can answer a permission prompt here. If a command is refused, don't work
 > around the refusal: do without it, or call `kanban_block` with the exact command
 > and why you need it. Don't save anything about this job to memory.
+>
+> A crash or a rate limit can restart this card with no memory of what you did. Look
+> in your scratch folder first and carry on from your own notes. Write each result
+> to `notes.md` there as soon as you have it, with the command and its output.
 
 A checker's summary never says PASS or FAIL. Kanban shows a profile its own recent
 summaries, and the next checker must not see the last verdict.
@@ -104,6 +108,8 @@ Follow `sentinel.md`, with these differences:
 - A manager names a bad card: archive it, or two managers will run at once.
 - `DONE`, `HANDOFF` or `BLOCKED` from a manager: do what `sentinel.md` says.
 - A card hit a rate limit: leave it. Hermes tries again by itself after a few minutes.
+  If the same card is cut off three times, tell the user: a paid or different model,
+  or fewer cards at once, will get further than waiting.
 - A card is blocked or gave up: read why with `kanban_show`. The manager's next
   step is waiting on it. If the user has to decide or allow something, ask, add the
   answer with `kanban_comment`, then `kanban_unblock`. If the card can't be saved,
