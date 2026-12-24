@@ -70,6 +70,10 @@ parameters of your `spawn_agent` tool:
   `delegation.max_spawn_depth` in the Hermes config is 2 or more. Don't change
   that setting yourself; tell the user it exists if the job is long.
 - At most 10 children at once by default.
+- Hermes asks the user before running a command it finds risky, such as inline
+  scripts or recursive deletes. Background sub-agents can't ask once your turn has
+  ended, so the command is refused with "no approval channel is available". Say so
+  in the brief, and have agents return the exact command as `BLOCKED`.
 - A `clarify` form holds five questions with four choices each, and may time out.
 - **Sentinel:** none at depth 1, this session at 2, any of the three at 3 or more.
 - **Progress:** use the file. Children can't send messages, though Hermes shows

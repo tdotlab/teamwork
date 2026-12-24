@@ -91,12 +91,15 @@ In the project's own folder, write `.teamwork/<slug>/brief.md`: the user's reque
 goal, numbered requirements (R1, R2...) each with its check, limits, off-limits
 shortcuts, size, who is the Sentinel, the staffing choice, the model and effort for
 each level, and an estimate of how many sub-agents the run will start, allowing for
-one fix round per milestone and, if managed, one manager each. For a command or an
+one fix round per milestone and, if managed, one manager each. Count the separate
+Sentinel, final auditor, and any planned capability probes or checker retries too,
+so the estimate covers orchestration rather than only builders. For a command or an
 API, write out the exact call with every argument, so the user can correct it now.
 Show it and **wait for a yes**. Until then the brief is the only thing you write or
 create: no code, no sub-agents, no profiles. Answers to your questions aren't the
 yes. A detailed request isn't a yes, and neither is
-being asked to use this skill. Skip the wait only if the request says to go ahead
+being asked to use this skill. Once you have it, mark the brief approved, with the
+date, and remove any "proposed" from its title: later agents trust the file. Skip the wait only if the request says to go ahead
 without questions, or includes a brief the user has already approved; record
 which. If another agent passed the job on, ask that agent.
 
@@ -160,8 +163,16 @@ A missing verdict, a crash, or a check that couldn't run counts as FAIL. You
 may set aside a finding only by showing it is wrong, with a command and its
 output, and logging that. Read each verdict file in full, not just its first
 line: a PASS with no "Gaps" section, or with anything but "none" in it, or that
-mentions wrong behaviour elsewhere, is a FAIL. A gap gets fixed, or the user
+mentions wrong behaviour elsewhere, is a FAIL. Track and resolve each distinct
+finding and unverified gap in a verdict separately; disproving one does not
+clear the others. Check a claimed scope violation against the approved brief,
+not a stricter checker-specific convention. A gap gets fixed, or the user
 agrees to it. If nobody can be asked, fix it.
+
+If the host refused a checker's command because nobody could approve it, that is
+not a flaw in the work. Don't start round after round of checkers into the same
+refusal, and don't disguise the command to get it through: tell the user the exact
+command, or have an agent that can ask run it.
 
 Fix a gap without making the tool worse at its job. If the behaviour is
 reasonable and the only problem is that the user isn't told, telling them, in the
