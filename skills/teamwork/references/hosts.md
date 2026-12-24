@@ -70,15 +70,18 @@ parameters of your `spawn_agent` tool:
   `delegation.max_spawn_depth` in the Hermes config is 2 or more. Don't change
   that setting yourself; tell the user it exists if the job is long.
 - At most 10 children at once by default.
+- A `clarify` form holds five questions with four choices each, and may time out.
 - **Sentinel:** none at depth 1, this session at 2, any of the three at 3 or more.
 - **Progress:** use the file. Children can't send messages, though Hermes shows
   some of their activity itself.
 - **Models:** look at the fields `delegate_task` offers for each task.
   - `run_provider`, `run_model` and `run_effort` (the `any-model` plugin): ask for
     all three for each level. The same model can come from several providers, so
-    always name the provider. `hermes auth list` shows which ones are logged in;
-    don't repeat the account details it prints. Set all three on every task, and
-    tell each manager, or a separate Sentinel, the settings for everyone below it.
+    always name the provider. `hermes config get model` prints the exact model and
+    provider this Hermes normally uses. `hermes auth list` shows which providers
+    are logged in; don't repeat the account details it prints. Set all three on
+    **every** task, the first manager or Sentinel included, or it runs on something
+    nobody chose. Tell each of them the settings for everyone below it.
   - Named options (the `advanced-delegation` plugin): offer those for each level.
   - Neither: there is no choice per task. Every child uses `delegation.provider`,
     `delegation.model` and `delegation.reasoning_effort` from the config, or this
@@ -87,20 +90,33 @@ parameters of your `spawn_agent` tool:
   To check what really ran, read `route` in the result, or for a background run
   `model` per task in the `manifest.json` next to its live transcripts. If it isn't
   what the user chose, tell them, and don't count a check that ran on the wrong model.
-- **Also ask how to staff the team:**
-  - **New each time** (the default). Every worker starts with a clean context.
+- **Staffing: ask in round 1.** Offer these:
+  - **New each time** (suggest this). Every worker starts with a clean context.
   - **Keep the worker** (not in one-shot runs). Within a milestone, the manager
     sends fixes back to the same worker with `delegate_task`, `action: "continue"`,
     its `subagent_id` and a `message`. It remembers its work and keeps its model.
     Good for long fix rounds, but its context fills up: start a new one if it
     repeats itself or argues with a finding instead of fixing it.
-  - **A profile per role**, if tasks offer `run_profile`. Each role gets its own
-    model, skills and `SOUL.md`. It doesn't build up memory by itself: every task
-    is still a new conversation. Only for long projects. Creating, allowing and
-    deleting profiles are the user's decisions, so agree the names in the brief
-    and ask before deleting them at the end.
+  - **Profiles**, if tasks offer `run_profile`. Workers and checkers each run as a
+    Hermes profile with its own model, skills and `SOUL.md`. It doesn't build up
+    memory by itself: every task is still a new conversation. See below.
 
   Whatever the user picks, every checker is a new sub-agent, never a continued one.
+- **If the user picks profiles**, also agree their names in round 2, and use
+  profiles they already have if they want.
+  - `hermes config get delegation.backends.any_model.profiles` shows which names are
+    allowed. Suggest names that match. If none are, ask the user to allow some;
+    don't change that setting yourself.
+  - The yes to the brief covers creating the profiles it names. For each one:
+    `hermes profile create <name> --no-alias`, then
+    `hermes -p <name> config set model.provider <provider>`, the same for
+    `model.default <model>` and `agent.reasoning_effort <effort>` (ignore the
+    warning that it isn't a recognized key). Put a few lines about the role in its
+    `SOUL.md`.
+  - Start those sub-agents with `run_profile` alone. The Sentinel and managers don't
+    get profiles, because a profile usually can't start sub-agents: give them the
+    three fields as usual, and tell them which profile each role uses.
+  - Ask before deleting any profile at the end.
 - Long summaries can be cut off, so the report files matter.
 - Children don't survive `/stop`, `/new` or a restart. The run folder does:
   resume from it.

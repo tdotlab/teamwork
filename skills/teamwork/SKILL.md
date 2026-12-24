@@ -50,31 +50,47 @@ run, go to **Resuming**.
 
 ## 1. Agree on the brief
 
-Look at the project first, so you only ask what it can't tell you. Then ask, in
-one message, with a suggested answer for each question:
+Look at the project first, so you only ask what it can't tell you. Then ask in
+two rounds, because the second depends on the first. Suggest an answer to every
+question. If the host limits how many questions fit in one form, send another
+form or ask in plain text. Never drop a question to make the rest fit.
 
-- What should exist at the end, and who is it for?
-- What must stay unchanged or out of scope?
-- How will each requirement be checked? Prefer a command that passes or fails.
-- Which shortcuts are off limits? (Examples: mocking the hard part, skipping
-  tests, adding a dependency, copying an existing implementation, handing the
-  core work to an outside tool, reading the tests to work out expected answers.)
+**Round 1: the team.** Always ask these, even when the job is clear, unless the
+user already said:
+
 - Team size (below).
 - Who is the Sentinel: this session, a separate one, or none? Offer only what
-  `hosts.md` allows, say which you suggest, and skip the question if only one is
-  possible.
-- Which model and reasoning effort for each level: **managers** (managed runs),
-  **workers**, and **checkers**? Always ask this, even when the rest is clear,
-  unless the user already said. Offer only what `hosts.md` says this host can
-  set, name the real options, and suggest one for each level with a short reason.
-  Explorers use the workers' setting and the final auditor uses the checkers'.
-  If the host can't set them, say what everything will run on instead of asking.
-- Anything else `hosts.md` says to ask on this host.
+  `hosts.md` allows, say which you suggest, and skip it if only one is possible.
+- How to staff the team, if `hosts.md` lists choices for this host.
+
+Then only what the request leaves open: what should exist at the end and who it is
+for, what must stay unchanged or out of scope, how each requirement is checked
+(prefer a command that passes or fails), and which shortcuts are off limits.
+(Examples: mocking the hard part, skipping tests, adding a dependency, copying an
+existing implementation, handing the core work to an outside tool, reading the
+tests to work out expected answers.) Where the answer is fairly clear, don't ask:
+put your suggestion in the brief, where the user can correct it.
+
+**Round 2: what each level runs on.** Wait for the round 1 answers. Then ask for
+the model and reasoning effort of every level this run will have, by name:
+
+- the **Sentinel**, if it is a separate one
+- **managers**, if there is any Sentinel
+- **workers** (explorers use the same)
+- **checkers** (the final auditor uses the same)
+
+Offer only what `hosts.md` says this host can set. Give exact model names, never
+just "the current model", and suggest one for each level with a short reason. If
+the host can't set them, say what everything will run on instead of asking.
+
+**No answer is not an answer.** If a question times out or comes back empty, ask it
+again in plain text and end your turn. Don't fill in a default and carry on.
 
 Write `.teamwork/<slug>/brief.md`: the user's request in their exact words, the
 goal, numbered requirements (R1, R2...) each with its check, limits, off-limits
-shortcuts, size, who is the Sentinel, the model and effort for each level, and an estimate of how many sub-agents the run will start,
-allowing for one fix round per milestone and, if managed, one manager each.
+shortcuts, size, who is the Sentinel, the staffing choice, the model and effort for
+each level, and an estimate of how many sub-agents the run will start, allowing for
+one fix round per milestone and, if managed, one manager each.
 Show it and **wait for a yes**. A detailed request isn't a yes, and neither is
 being asked to use this skill. Skip the wait only if the request says to go ahead
 without questions, or includes a brief the user has already approved; record
