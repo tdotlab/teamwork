@@ -97,25 +97,29 @@ parameters of your `spawn_agent` tool:
     its `subagent_id` and a `message`. It remembers its work and keeps its model.
     Good for long fix rounds, but its context fills up: start a new one if it
     repeats itself or argues with a finding instead of fixing it.
-  - **Profiles**, if tasks offer `run_profile`. Workers and checkers each run as a
-    Hermes profile with its own model, skills and `SOUL.md`. It doesn't build up
-    memory by itself: every task is still a new conversation. See below.
+  - **Profiles**, if tasks offer `run_profile`. Each role, managers and a separate
+    Sentinel included, runs as a Hermes profile with its own model, skills and
+    `SOUL.md`. It doesn't build up memory by itself: every task is still a new
+    conversation. See below.
 
   Whatever the user picks, every checker is a new sub-agent, never a continued one.
-- **If the user picks profiles**, also agree their names in round 2, and use
-  profiles they already have if they want.
+- **If the user picks profiles**, also agree their names in round 2, one per role.
+  They can use profiles they already have.
   - `hermes config get delegation.backends.any_model.profiles` shows which names are
     allowed. Suggest names that match. If none are, ask the user to allow some;
     don't change that setting yourself.
   - The yes to the brief covers creating the profiles it names. For each one:
-    `hermes profile create <name> --no-alias`, then
+    `hermes profile create <name> --clone --no-alias`, then
     `hermes -p <name> config set model.provider <provider>`, the same for
-    `model.default <model>` and `agent.reasoning_effort <effort>` (ignore the
-    warning that it isn't a recognized key). Put a few lines about the role in its
-    `SOUL.md`.
-  - Start those sub-agents with `run_profile` alone. The Sentinel and managers don't
-    get profiles, because a profile usually can't start sub-agents: give them the
-    three fields as usual, and tell them which profile each role uses.
+    `model.default <model>` and `agent.reasoning_effort <effort>` (ignore a warning
+    that it isn't a recognized key). Put a few lines about the role in its `SOUL.md`.
+  - Keep `--clone`. It copies the nesting depth and this plugin, and without them a
+    Sentinel or manager can't start anyone. A sub-agent running as a profile follows
+    that profile's settings, so if the user names one they already have for either
+    role, check `hermes -p <name> config get delegation.max_spawn_depth` first (3 or
+    more) and ask before changing it.
+  - Start each sub-agent with `run_profile` alone, and tell every Sentinel and
+    manager which profile each role below it uses.
   - Ask before deleting any profile at the end.
 - Long summaries can be cut off, so the report files matter.
 - Children don't survive `/stop`, `/new` or a restart. The run folder does:
