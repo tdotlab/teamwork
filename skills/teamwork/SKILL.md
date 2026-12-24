@@ -87,7 +87,7 @@ the host can't set them, say what everything will run on instead of asking.
 **No answer is not an answer.** If a question times out or comes back empty, ask it
 again in plain text and end your turn. Don't fill in a default and carry on.
 
-Write `.teamwork/<slug>/brief.md`: the user's request in their exact words, the
+In the project's own folder, write `.teamwork/<slug>/brief.md`: the user's request in their exact words, the
 goal, numbered requirements (R1, R2...) each with its check, limits, off-limits
 shortcuts, size, who is the Sentinel, the staffing choice, the model and effort for
 each level, and an estimate of how many sub-agents the run will start, allowing for
