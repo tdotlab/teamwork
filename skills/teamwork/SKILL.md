@@ -88,7 +88,8 @@ the host can't set them, say what everything will run on instead of asking.
 again in plain text and end your turn. Don't fill in a default and carry on.
 
 In the project's own folder, write `.teamwork/<slug>/brief.md`: the user's request in their exact words, the
-goal, numbered requirements (R1, R2...) each with its check, limits, off-limits
+goal, numbered requirements (R1, R2...) each with its check (something a new agent can
+see in the result, not how the work was done), limits, off-limits
 shortcuts, size, who is the Sentinel, the staffing choice, the model and effort for
 each level, and an estimate of how many sub-agents the run will start, allowing for
 one fix round per milestone and, if managed, one manager each. Count the separate

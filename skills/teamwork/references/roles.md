@@ -112,7 +112,9 @@ the way to see the change (a diff command or file list), and this:
 > Try to break it. Write and run hostile tests: empty, huge and malformed
 > input, non-English text all the way through to the output, boundaries, repeated and interrupted runs, wrong order, failure paths.
 > Use the real thing the way the user would, on this machine, not only its
-> functions. Focus on `<angle>`. A finding needs a reproduction you ran.
+> functions, including ordinary use several times in a row: if the second normal
+> use fails, or needs the first one undone, that is a finding even when the docs
+> admit it. Focus on `<angle>`. A finding needs a reproduction you ran.
 
 **Auditor**: checks honesty.
 
