@@ -71,9 +71,12 @@ parameters of your `spawn_agent` tool:
   that setting yourself; tell the user it exists if the job is long.
 - At most 10 children at once by default.
 - Hermes asks the user before running a command it finds risky, such as inline
-  scripts or recursive deletes. Background sub-agents can't ask once your turn has
-  ended, so the command is refused with "no approval channel is available". Say so
-  in the brief, and have agents return the exact command as `BLOCKED`.
+  scripts or recursive deletes. In a messaging chat such as Telegram, background
+  sub-agents can still ask. In a local or API chat they can't once your turn has
+  ended, and the command is refused with "no approval channel is available". Say so
+  in the brief, and have agents return the exact command as `BLOCKED`. The user can
+  type `/yolo` to turn the prompts off for that chat, sub-agents included. That is
+  their choice; never do it or set it for them.
 - A `clarify` form holds five questions with four choices each, and may time out.
 - **Sentinel:** none at depth 1, this session at 2, any of the three at 3 or more.
 - **Progress:** use the file. Children can't send messages, though Hermes shows
