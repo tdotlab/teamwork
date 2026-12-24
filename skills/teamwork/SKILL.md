@@ -91,7 +91,8 @@ In the project's own folder, write `.teamwork/<slug>/brief.md`: the user's reque
 goal, numbered requirements (R1, R2...) each with its check, limits, off-limits
 shortcuts, size, who is the Sentinel, the staffing choice, the model and effort for
 each level, and an estimate of how many sub-agents the run will start, allowing for
-one fix round per milestone and, if managed, one manager each.
+one fix round per milestone and, if managed, one manager each. For a command or an
+API, write out the exact call with every argument, so the user can correct it now.
 Show it and **wait for a yes**. Until then the brief is the only thing you write or
 create: no code, no sub-agents, no profiles. Answers to your questions aren't the
 yes. A detailed request isn't a yes, and neither is

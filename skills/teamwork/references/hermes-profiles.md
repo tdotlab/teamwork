@@ -29,8 +29,9 @@ The Sentinel needs no profile: this session does it, and stays free between card
    then `hermes -p <name> config set model.provider <provider>`, and the same for
    `model.default <model>` and `agent.reasoning_effort <effort>`. Ignore the
    warning that the last one isn't a recognized key: it works.
-3. `hermes kanban boards create <slug>`. Pass `board: "<slug>"` when this session
-   creates or changes a card. Cards made by a manager land there by themselves.
+3. `hermes kanban boards create <slug>`. Pass `board: "<slug>"` on every kanban
+   call from this session, lookups too, or it reports real cards as not found.
+   Cards made by a manager land there by themselves.
 
 ## Every card
 
@@ -75,8 +76,9 @@ replaces the Manager text in `roles.md`.
 > 1. Create one card for each with `kanban_create`, as "Every card" in
 >    `hermes-profiles.md` says. Leave `parents` out.
 > 2. Create one card for your own profile, `<milestone> manager step <n+1>`, with
->    the ids of **all** the cards from 1 as its `parents`, and this same body. It
->    starts by itself when they are done. Without it the run stops here.
+>    the ids of **all** the cards from 1 as its `parents`, and this same body with
+>    the step number raised by one. It starts by itself when they are done. Without
+>    it the run stops here.
 > 3. Log each card in `log.md`, update `progress.md`, and finish your own card.
 >
 > The one exception to the card rules is your summary. Start it with one word, then
