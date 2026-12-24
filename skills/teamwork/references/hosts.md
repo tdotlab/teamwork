@@ -90,14 +90,22 @@ parameters of your `spawn_agent` tool:
   To check what really ran, read `route` in the result, or for a background run
   `model` per task in the `manifest.json` next to its live transcripts. If it isn't
   what the user chose, tell them, and don't count a check that ran on the wrong model.
-- **Staffing: ask in round 1.** Offer these:
+- **Staffing: always ask this in round 1**, as its own question with every choice:
+
+  > How should the team be staffed?
+  > 1. New sub-agents each time (recommended)
+  > 2. Keep the same worker for fixes within a milestone
+  > 3. Create a Hermes profile for each role
+
+  Leave out 3 only if `delegate_task` has no `run_profile` field, and then tell the
+  user why. Don't leave a choice out because you wouldn't pick it.
   - **New each time** (suggest this). Every worker starts with a clean context.
   - **Keep the worker** (not in one-shot runs). Within a milestone, the manager
     sends fixes back to the same worker with `delegate_task`, `action: "continue"`,
     its `subagent_id` and a `message`. It remembers its work and keeps its model.
     Good for long fix rounds, but its context fills up: start a new one if it
     repeats itself or argues with a finding instead of fixing it.
-  - **Profiles**, if tasks offer `run_profile`. Each role, managers and a separate
+  - **A profile for each role.** Each role, managers and a separate
     Sentinel included, runs as a Hermes profile with its own model, skills and
     `SOUL.md`. It doesn't build up memory by itself: every task is still a new
     conversation. See below.

@@ -61,7 +61,8 @@ user already said:
 - Team size (below).
 - Who is the Sentinel: this session, a separate one, or none? Offer only what
   `hosts.md` allows, say which you suggest, and skip it if only one is possible.
-- How to staff the team, if `hosts.md` lists choices for this host.
+- How to staff the team, if `hosts.md` lists choices for this host. Offer every
+  choice it lists, including the ones you don't recommend.
 
 Then only what the request leaves open: what should exist at the end and who it is
 for, what must stay unchanged or out of scope, how each requirement is checked
