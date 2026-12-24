@@ -28,6 +28,8 @@ Managed runs only. Give it the full path of `SKILL.md` as well.
 > don't build or judge the work yourself, and don't start another manager. Wait
 > for every agent you start before you reply. Log each one as you start it.
 > Don't change `brief.md`.
+> Start every agent with these settings, set as fields on the call and not just
+> written in its text: `<one line for each role below you, from the brief>`.
 >
 > At each point section 5 lists, update `progress.md` and send the user's session
 > one line of fact: `<how to send it, from hosts.md, or "don't; the file is enough">`.
@@ -46,7 +48,9 @@ Only if the user chose one. Give it the full path of `SKILL.md` as well.
 > You are the Sentinel for this run. The brief is approved and set-up is done.
 > Read `<path to SKILL.md>` and its `references/`, then the run folder. Follow
 > `sentinel.md` from the loop onwards, starting with a manager for the first
-> milestone that isn't finished. Wait for every agent you start. You can't talk to
+> milestone that isn't finished. Wait for every agent you start. Start each one
+> with these settings, set as fields on the call and not just written in its text:
+> `<one line for each role below you, from the brief>`. You can't talk to
 > the user: where the instructions say to ask or tell them, use your reply or a
 > one-line message, `<how to send it, from hosts.md>`.
 >

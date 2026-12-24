@@ -1,13 +1,15 @@
 """Per-task provider, model and reasoning effort for Hermes ``delegate_task``.
 
 Adds four optional fields to each task: ``run_provider``, ``run_model``, ``run_effort`` and
-``run_profile``. A task that sets none of them runs exactly as under the default backend.
+``run_profile``. A task that sets none of them runs exactly as under the default backend, unless
+``always_choose`` is on.
 Hermes reserves the names ``provider`` and ``model``, hence the prefix.
 
 Settings, all optional, under ``delegation.backends.any_model`` in config.yaml:
 
     providers: [openai-codex, openrouter]   # only these may be named; unset = any you are logged in to
     profiles: ["team-*"]                    # profiles tasks may run as (wildcards work); unset = none
+    always_choose: true                     # refuse a task that sets none of the fields; unset = false
 """
 
 from __future__ import annotations
@@ -58,8 +60,13 @@ class AnyModel(DelegationProvider):
         }
 
     def description(self, config: Mapping[str, Any]) -> str:
-        return ("Tasks can set run_provider, run_model and run_effort. Use them when the user has chosen what a "
-                "sub-agent runs on; otherwise leave them out and it runs on the usual model. A sub-agent's own "
+        if self.settings(config).get("always_choose") is True:
+            use = ("Every task must set run_profile, or run_model with run_provider and run_effort: a task without "
+                   "them is refused. Use what you were told for that role. ")
+        else:
+            use = ("Tasks can set run_provider, run_model and run_effort. Use them when the user has chosen what a "
+                   "sub-agent runs on; otherwise leave them out and it runs on the usual model. ")
+        return (use + "A sub-agent's own "
                 "sub-agents don't inherit your choice for them, so tell it what to set. To check what really ran, "
                 "read `route` in the result, or for a background run `model` per task in the manifest.json next to "
                 "its live transcripts.")
@@ -76,10 +83,14 @@ class AnyModel(DelegationProvider):
 
         # The delegation section's own route, as the default backend builds it.
         usual = {k: v for k, v in config.items() if k != "service_tier"}
+        settings = self.settings(config)
         if not asked:
+            if settings.get("always_choose") is True:
+                raise DelegationRouteError(
+                    "This task doesn't say what to run as. Set run_profile, or run_provider, run_model and run_effort, "
+                    "to what you were told for this role. If you weren't told, ask whoever started you.")
             return usual
 
-        settings = self.settings(config)
         if "run_profile" in asked:
             return self._profile(asked, settings)
 

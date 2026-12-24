@@ -124,14 +124,16 @@ parameters of your `spawn_agent` tool:
   - The yes to the brief covers creating the profiles it names. For each one:
     `hermes profile create <name> --clone --no-alias`, then
     `hermes -p <name> config set model.provider <provider>`, the same for
-    `model.default <model>` and `agent.reasoning_effort <effort>` (ignore a warning
-    that it isn't a recognized key). Put a few lines about the role in its `SOUL.md`.
+    `model.default <model>` and `agent.reasoning_effort <effort>` (ignore the
+    warning that it isn't a recognized key: it works), and
+    `delegation.backends.any_model.always_choose true`, so a Sentinel or manager
+    can't start someone without choosing what they run as. Put a few lines about the role in its `SOUL.md`.
   - Keep `--clone`. It copies the nesting depth and this plugin, and without them a
     Sentinel or manager can't start anyone. A sub-agent running as a profile follows
     that profile's settings, so if the user names one they already have for either
     role, check `hermes -p <name> config get delegation.max_spawn_depth` first (3 or
     more) and ask before changing it.
-  - Start each sub-agent with `run_profile` alone, and tell every Sentinel and
+  - Start each sub-agent with `run_profile` and no other `run_` field, and tell every Sentinel and
     manager which profile each role below it uses.
   - Ask before deleting any profile at the end.
 - Long summaries can be cut off, so the report files matter.

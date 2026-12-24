@@ -30,6 +30,15 @@ class RouteTests(unittest.TestCase):
     def test_nothing_asked_is_the_default_route(self):
         self.assertEqual(route(), {k: v for k, v in BASE.items() if k != "service_tier"})
 
+    def test_always_choose_refuses_only_tasks_that_set_nothing(self):
+        on = {"always_choose": True, "profiles": ["team-*"]}
+        self.refused("doesn't say what to run as", None, on)
+        self.assertEqual(route({"run_profile": "team-a"}, on)["profile"], "team-a")
+        self.assertEqual(route({"run_model": "m2"}, on)["model"], "m2")
+        self.assertEqual(route(None, {"always_choose": False})["model"], "base-model")
+        self.assertIn("must set", module.AnyModel().description({"backends": {"any_model": on}}))
+        self.assertNotIn("must set", module.AnyModel().description({}))
+
     def test_full_choice_carries_nothing_from_the_usual_route(self):
         got = route({"run_provider": "OpenRouter", "run_model": "a/B:free", "run_effort": "HIGH"})
         got.pop("label")

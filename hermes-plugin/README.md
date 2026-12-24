@@ -30,6 +30,8 @@ Hermes normally hides provider and model names from the agent. This plugin hands
 
 `providers` unset means any. `profiles` unset means none, because a profile brings its own logins and terminal access.
 
+Add `always_choose: true` to refuse any task that sets none of the fields. Without it, such a task quietly runs on the usual model. Teamwork turns it on in the profiles it creates, so a manager can't forget to say what a worker runs as.
+
 Only one delegation backend can be active, so this replaces `advanced-delegation` while it is on.
 
 Two limits come from Hermes itself. One-shot runs (`hermes chat -q`) allow two sub-agents unless `delegation.oneshot_max_children` is raised, and can't continue a finished one. A background result names only one model for the whole batch; the model of each task is in `manifest.json` next to its live transcripts.
