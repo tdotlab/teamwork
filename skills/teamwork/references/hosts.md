@@ -121,7 +121,8 @@ parameters of your `spawn_agent` tool:
     Run `hermes profile list` first. Never overwrite or change a profile that is
     already there: if this project has some, offer to reuse them, and if another
     project took the name, pick a different word.
-  - The yes to the brief covers creating the profiles it names. For each one:
+  - Agreeing on names isn't the yes. Write the brief, show it, and create the
+    profiles only after the user says yes to it. Then, for each one:
     `hermes profile create <name> --clone --no-alias`, then
     `hermes -p <name> config set model.provider <provider>`, the same for
     `model.default <model>` and `agent.reasoning_effort <effort>` (ignore the

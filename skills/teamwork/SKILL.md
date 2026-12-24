@@ -92,7 +92,9 @@ goal, numbered requirements (R1, R2...) each with its check, limits, off-limits
 shortcuts, size, who is the Sentinel, the staffing choice, the model and effort for
 each level, and an estimate of how many sub-agents the run will start, allowing for
 one fix round per milestone and, if managed, one manager each.
-Show it and **wait for a yes**. A detailed request isn't a yes, and neither is
+Show it and **wait for a yes**. Until then the brief is the only thing you write or
+create: no code, no sub-agents, no profiles. Answers to your questions aren't the
+yes. A detailed request isn't a yes, and neither is
 being asked to use this skill. Skip the wait only if the request says to go ahead
 without questions, or includes a brief the user has already approved; record
 which. If another agent passed the job on, ask that agent.
