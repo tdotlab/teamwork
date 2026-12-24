@@ -97,46 +97,22 @@ parameters of your `spawn_agent` tool:
   > 2. Keep the same worker for fixes within a milestone
   > 3. Create a Hermes profile for each role
 
-  Leave out 3 only if `delegate_task` has no `run_profile` field, and then tell the
-  user why. Don't leave a choice out because you wouldn't pick it.
+  Leave out 3 only if you have no `kanban_create` tool, and then tell the user why:
+  `hermes tools enable kanban` and a new chat turn it on. Don't leave a choice out
+  because you wouldn't pick it.
   - **New each time** (suggest this). Every worker starts with a clean context.
   - **Keep the worker** (not in one-shot runs). Within a milestone, the manager
     sends fixes back to the same worker with `delegate_task`, `action: "continue"`,
     its `subagent_id` and a `message`. It remembers its work and keeps its model.
     Good for long fix rounds, but its context fills up: start a new one if it
     repeats itself or argues with a finding instead of fixing it.
-  - **A profile for each role.** Each role, managers and a separate
-    Sentinel included, runs as a Hermes profile with its own model, skills and
-    `SOUL.md`. It doesn't build up memory by itself: every task is still a new
-    conversation. See below.
+  - **A profile for each role.** The team works through Hermes's Kanban board
+    instead of sub-agents. Each profile has its own model, skills and history, stays
+    around for the next job, and its sessions can be opened under it. Read
+    `hermes-profiles.md` before round 2 and follow it. The nesting depth doesn't
+    matter, and the Sentinel is this session or none: say so in that question.
 
-  Whatever the user picks, every checker is a new sub-agent, never a continued one.
-- **If the user picks profiles**, also agree their names in round 2, one per role.
-  They can use profiles they already have.
-  - `hermes config get delegation.backends.any_model.profiles` shows which names are
-    allowed. If none are, ask the user to allow some; don't change that setting
-    yourself.
-  - Name new ones `team-<project>-<role>`, with one short word for the project:
-    `team-cad-manager`, `team-cad-worker`. That way each project keeps its own.
-    Run `hermes profile list` first. Never overwrite or change a profile that is
-    already there: if this project has some, offer to reuse them, and if another
-    project took the name, pick a different word.
-  - Agreeing on names isn't the yes. Write the brief, show it, and create the
-    profiles only after the user says yes to it. Then, for each one:
-    `hermes profile create <name> --clone --no-alias`, then
-    `hermes -p <name> config set model.provider <provider>`, the same for
-    `model.default <model>` and `agent.reasoning_effort <effort>` (ignore the
-    warning that it isn't a recognized key: it works), and
-    `delegation.backends.any_model.always_choose true`, so a Sentinel or manager
-    can't start someone without choosing what they run as. Put a few lines about the role in its `SOUL.md`.
-  - Keep `--clone`. It copies the nesting depth and this plugin, and without them a
-    Sentinel or manager can't start anyone. A sub-agent running as a profile follows
-    that profile's settings, so if the user names one they already have for either
-    role, check `hermes -p <name> config get delegation.max_spawn_depth` first (3 or
-    more) and ask before changing it.
-  - Start each sub-agent with `run_profile` and no other `run_` field, and tell every Sentinel and
-    manager which profile each role below it uses.
-  - Ask before deleting any profile at the end.
+  Whatever the user picks, every checker starts fresh, never as a continued one.
 - Long summaries can be cut off, so the report files matter.
 - Children don't survive `/stop`, `/new` or a restart. The run folder does:
   resume from it.
