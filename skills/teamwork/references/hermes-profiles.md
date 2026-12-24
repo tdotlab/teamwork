@@ -75,10 +75,12 @@ replaces the Manager text in `roles.md`.
 >
 > 1. Create one card for each with `kanban_create`, as "Every card" in
 >    `hermes-profiles.md` says. Leave `parents` out.
-> 2. Create one card for your own profile, `<milestone> manager step <n+1>`, with
->    the ids of **all** the cards from 1 as its `parents`, and this same body with
->    the step number raised by one. It starts by itself when they are done. Without
->    it the run stops here.
+> 2. Create one card for your own profile, `<milestone> manager step <n+1>`. Set
+>    `parents` to the ids of **all** the cards from 1, and set `workspace_kind` and
+>    `workspace_path` as on every other card. Copy this whole body, shared header
+>    included, with the step number raised by one: the next session knows only what
+>    the card says. It starts by itself when the parents are done. Without it the
+>    run stops here.
 > 3. Log each card in `log.md`, update `progress.md`, and finish your own card.
 >
 > The one exception to the card rules is your summary. Start it with one word, then
