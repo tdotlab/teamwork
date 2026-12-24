@@ -40,6 +40,8 @@ The Sentinel needs no profile: this session does it, and stays free between card
 - `title`: `M1 r1 worker: reader`, `M1 r1 critic`, `M1 manager step 2`.
 - `body`: the shared header and the role text from `roles.md`, filled in, then the
   "Card rules" below. The profile knows nothing else about its job.
+- `idempotency_key`: the title. Hermes restarts a card that crashed or hit a rate
+  limit, and the key stops the second try from making the same cards again.
 - Leave out `model` and `provider`. The profile sets them.
 - Never make a worker's card a parent of a checker's. A card shows its parents'
   summaries, so the checker would read the builder's side.
@@ -81,6 +83,8 @@ replaces the Manager text in `roles.md`.
 >    included, with the step number raised by one: the next session knows only what
 >    the card says. It starts by itself when the parents are done. Without it the
 >    run stops here.
+>    If a card came out wrong, make a corrected one with a new key and name the bad
+>    card's id in your summary. Only the Sentinel can remove it.
 > 3. Log each card in `log.md`, update `progress.md`, and finish your own card.
 >
 > The one exception to the card rules is your summary. Start it with one word, then
@@ -97,7 +101,9 @@ Follow `sentinel.md`, with these differences:
   as a message, including those a manager made. A card can take a minute to start.
 - A worker's or checker's card finished, or a manager's says `WAITING`: give the
   user one line and end your turn.
+- A manager names a bad card: archive it, or two managers will run at once.
 - `DONE`, `HANDOFF` or `BLOCKED` from a manager: do what `sentinel.md` says.
+- A card hit a rate limit: leave it. Hermes tries again by itself after a few minutes.
 - A card is blocked or gave up: read why with `kanban_show`. The manager's next
   step is waiting on it. If the user has to decide or allow something, ask, add the
   answer with `kanban_comment`, then `kanban_unblock`. If the card can't be saved,
