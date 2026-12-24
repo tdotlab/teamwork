@@ -106,8 +106,13 @@ parameters of your `spawn_agent` tool:
 - **If the user picks profiles**, also agree their names in round 2, one per role.
   They can use profiles they already have.
   - `hermes config get delegation.backends.any_model.profiles` shows which names are
-    allowed. Suggest names that match. If none are, ask the user to allow some;
-    don't change that setting yourself.
+    allowed. If none are, ask the user to allow some; don't change that setting
+    yourself.
+  - Name new ones `team-<project>-<role>`, with one short word for the project:
+    `team-cad-manager`, `team-cad-worker`. That way each project keeps its own.
+    Run `hermes profile list` first. Never overwrite or change a profile that is
+    already there: if this project has some, offer to reuse them, and if another
+    project took the name, pick a different word.
   - The yes to the brief covers creating the profiles it names. For each one:
     `hermes profile create <name> --clone --no-alias`, then
     `hermes -p <name> config set model.provider <provider>`, the same for
