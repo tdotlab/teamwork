@@ -88,7 +88,9 @@ parameters of your `spawn_agent` tool:
     provider this Hermes normally uses. `hermes auth list` shows which providers
     are logged in; don't repeat the account details it prints. Set all three on
     **every** task, the first manager or Sentinel included, or it runs on something
-    nobody chose. Tell each of them the settings for everyone below it.
+    nobody chose. Tell each of them the settings for everyone below it. The plugin
+    also accepts `run_profile` alone (instead of the other three) for a profile
+    explicitly allowed in config.
   - Named options (the `advanced-delegation` plugin): offer those for each level.
   - Neither: there is no choice per task. Every child uses `delegation.provider`,
     `delegation.model` and `delegation.reasoning_effort` from the config, or this
@@ -160,7 +162,7 @@ parameters of your `spawn_agent` tool:
 ## Antigravity
 
 - **Managed.** Sub-agents can nest up to 10 layers.
-- **Models:** a sub-agent definition can use `inherit`, `flash` or `pro`. Offer
+- **Models:** a sub-agent definition can use `inherit`, `flash_lite`, `flash` or `pro`. Offer
   those if your tools let you set them; otherwise everything inherits. Effort
   can't be set per agent.
 - **Sentinel:** all three choices.

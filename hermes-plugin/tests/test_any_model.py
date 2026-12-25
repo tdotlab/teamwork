@@ -68,8 +68,8 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(route({"run_provider": "nous", "run_model": "m"}, {"providers": ["Nous"]})["provider"], "nous")
 
     def test_profiles_need_permission(self):
-        self.refused("hasn't allowed", {"run_profile": "tal"})
-        self.refused("hasn't allowed", {"run_profile": "tal"}, {"profiles": ["team-*"]})
+        self.refused("hasn't allowed", {"run_profile": "other"})
+        self.refused("hasn't allowed", {"run_profile": "other"}, {"profiles": ["team-*"]})
         self.refused("can't be combined", {"run_profile": "team-a", "run_model": "m"}, {"profiles": ["team-*"]})
         self.assertEqual(route({"run_profile": "team-a"}, {"profiles": ["team-*"]})["profile"], "team-a")
 
