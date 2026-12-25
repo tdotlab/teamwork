@@ -1,4 +1,4 @@
 name: any-model
-version: 0.2.0
+version: 0.2.1
 description: "Lets each delegate_task sub-agent name its own provider, model and reasoning effort, or run as a Hermes profile you allow. Turn it on with delegation.backend: any_model."
 kind: backend

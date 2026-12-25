@@ -2,14 +2,14 @@
 
 Adds four optional fields to each task: ``run_provider``, ``run_model``, ``run_effort`` and
 ``run_profile``. A task that sets none of them runs exactly as under the default backend, unless
-``always_choose`` is on.
+``always_choose`` is on. Then each task needs ``run_profile``, or all three of the others.
 Hermes reserves the names ``provider`` and ``model``, hence the prefix.
 
 Settings, all optional, under ``delegation.backends.any_model`` in config.yaml:
 
     providers: [openai-codex, openrouter]   # only these may be named; unset = any you are logged in to
     profiles: ["team-*"]                    # profiles tasks may run as (wildcards work); unset = none
-    always_choose: true                     # refuse a task that sets none of the fields; unset = false
+    always_choose: true                     # refuse a task without a full choice (below); unset = false
 """
 
 from __future__ import annotations
@@ -84,11 +84,14 @@ class AnyModel(DelegationProvider):
         # The delegation section's own route, as the default backend builds it.
         usual = {k: v for k, v in config.items() if k != "service_tier"}
         settings = self.settings(config)
-        if not asked:
-            if settings.get("always_choose") is True:
+        if settings.get("always_choose") is True and "run_profile" not in asked:
+            missing = [f for f in FIELDS if f != "run_profile" and f not in asked]
+            if missing:
                 raise DelegationRouteError(
-                    "This task doesn't say what to run as. Set run_profile, or run_provider, run_model and run_effort, "
-                    "to what you were told for this role. If you weren't told, ask whoever started you.")
+                    f"This task doesn't fully say what to run as. Missing: {', '.join(missing)}. Set run_profile, or "
+                    "run_provider, run_model and run_effort, to what you were told for this role. If you weren't "
+                    "told, ask whoever started you.")
+        if not asked:
             return usual
 
         if "run_profile" in asked:

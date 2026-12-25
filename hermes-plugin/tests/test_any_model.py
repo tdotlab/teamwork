@@ -30,11 +30,14 @@ class RouteTests(unittest.TestCase):
     def test_nothing_asked_is_the_default_route(self):
         self.assertEqual(route(), {k: v for k, v in BASE.items() if k != "service_tier"})
 
-    def test_always_choose_refuses_only_tasks_that_set_nothing(self):
+    def test_always_choose_needs_a_full_choice(self):
         on = {"always_choose": True, "profiles": ["team-*"]}
-        self.refused("doesn't say what to run as", None, on)
+        self.refused("run_provider, run_model, run_effort", None, on)
+        self.refused("run_provider, run_effort", {"run_model": "m2"}, on)
+        self.refused("Missing: run_provider, run_model.", {"run_effort": "low"}, on)
+        self.refused("Missing: run_effort.", {"run_provider": "p", "run_model": "m2"}, on)
         self.assertEqual(route({"run_profile": "team-a"}, on)["profile"], "team-a")
-        self.assertEqual(route({"run_model": "m2"}, on)["model"], "m2")
+        self.assertEqual(route({"run_provider": "p", "run_model": "m2", "run_effort": "low"}, on)["model"], "m2")
         self.assertEqual(route(None, {"always_choose": False})["model"], "base-model")
         self.assertIn("must set", module.AnyModel().description({"backends": {"any_model": on}}))
         self.assertNotIn("must set", module.AnyModel().description({}))

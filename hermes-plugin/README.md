@@ -30,7 +30,7 @@ Hermes normally hides provider and model names from the agent. This plugin hands
 
 `providers` unset means any. `profiles` unset means none, because a profile brings its own logins and terminal access.
 
-Add `always_choose: true` to refuse any task that sets none of the fields. Without it, such a task quietly runs on the usual model. Teamwork turns it on in the profiles it creates, so a manager can't forget to say what a worker runs as.
+Add `always_choose: true` to refuse any task that doesn't set `run_profile`, or all three of `run_provider`, `run_model` and `run_effort`. Without it, whatever a task leaves out quietly comes from the usual route. Teamwork turns it on in the profiles it creates, so a manager can't forget to say what a worker runs as.
 
 Only one delegation backend can be active, so this replaces `advanced-delegation` while it is on.
 
